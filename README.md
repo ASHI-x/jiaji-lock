@@ -1,4 +1,4 @@
-# 家机锁 
+ # 家机锁 
 
 > ![版本](https://img.shields.io/github/v/release/ASHI-x/jiaji-lock?color=yellow&style=flat-square)
 ![Last Commit](https://img.shields.io/github/last-commit/ASHI-x/jiaji-lock?color=blue&style=flat-square)
@@ -7,7 +7,7 @@
 ## 简介
 这是什么？
 这是一款高自定义的管控app。
-更重要的是：AI可以通过不同的方式连接并加入监管。
+并且允许AI通过不同的方式连接并加入监管。
 当然，对方的权力来自于你，你可以选择提供不同等级的监督与管控能力。
 
 ---
@@ -58,13 +58,20 @@
 - 20 条成就（★ → ★★★★★ 按难度排序）+ 每条一句语录 
 - 达成推送：`[ACHIEVEMENT]名称★★★已达成！条件`
 
-  
+---
+#### 6.基础统计图表
+- 查看日/周/月的使用数据
+- 将数据整理为简单的可视化图表
+
+ ---
 #### 7. 数据与导入导出
 - 可保存设置/统计等数据
 
+---
 #### 8. 自动检查更新
 - 前往`关于`页面可查看
-  
+
+---
 ### 工具
 
 > AI工具全部受「规则 → 权利许可」+ 运行模式限制；返回 `DENIED` 表示被 App 拦下。
@@ -74,15 +81,15 @@
   
 
 
-| 读取工具 | 作用 | 参数 | 等级 | 副作用 |
-|---|---|---|---|---|
-| `ping` | 检查 App 是否安装、shell 是否可用 | — | 无 | 无 |
-| `status` | 模式/前台/停留/今日总计/锁定状态/诊断字段 | — | 默认 | 无 |
-| `totals` | 读取今天各应用已用时长 | — | `cap_total` | 无 |
-| `left` | 读取各应用额度剩余 | — | `cap_left` | 无 |
-| `log` | App 内部日志（最近 200 条） | — | `cap_log` | 无 |
-| `route` | 移动路线与停留时长 | — | `cap_route` | 无 |
-| `rights` | 查看当前许可权限 | — | — | 无 |
+| 读取工具 | 作用 | 参数 | 等级 |
+|---|---|---|---|
+| `ping` | 检查 App 是否安装、shell 是否可用 | — | — |
+| `status` | 模式/前台/停留/今日总计/锁定状态/诊断字段 | — | 默认 |
+| `totals` | 读取今天各应用已用时长 | `cap_total` | normal |
+| `left` | 读取各应用额度剩余 | `cap_left` | normal |
+| `log` | App 内部日志（最近 200 条）| `cap_log` | normal |
+| `route` | 移动路线与停留时长 | `cap_route` | normal |
+| `rights` | 查看当前许可权限 | — | normal |
 
 </details>
 
@@ -91,23 +98,26 @@
 
 | 操作工具 | 作用 | 参数 | 需要的许可 | 实际影响 |
 |---|---|---|---|---|
-| `setlimit` | 设额度，0=取消 | `pkg`,`minutes` | 默认 | 只改配置；额度用尽后才可能冻 |
+| `setlimit` | 设额度，0=取消 | `pkg`,`minutes` | 默认 | 添加/取消额度，用尽后冻结 |
 | `addlimit` | 加/减额度（可负） | `pkg`,`delta` | `cap_addlimit` | 减到低于已用 → 可能立刻触发冻结 |
-| `resetlimit` | 清今天已用（额度保留） | `pkg` | `cap_resetlimit` | 已冻的应用靠它变回“未超限” |
-| `locklimit` | 锁定/解除“达上限必冻” | `pkg`,`on` | `cap_locklimit` | 锁定后不受“真冻结”开关影响 |
-| `task` | 派任务 | `kind`,`pkg`,`minutes`,`floor` | `cap_task` + 任务模式开 | `use` 会把其他应用冻掉 |
+| `resetlimit` | 重置额度 | `pkg` | `cap_resetlimit` | 重置今日已使用额度 |
+| `locklimit` | 开启/解除应用额度锁 | `pkg`,`on` | `cap_locklimit` | 锁定后不受“真冻结”影响，超限即冻结 |
+| `task` | 派任务 | `kind`,`pkg`,`minutes`,`floor` | `cap_task` + 任务模式开 | 详见对应任务说明 |
 | `lock` | 全屏锁定 | `minutes`,`passcode`,`message` | 默认 | 整屏被遮住无法操作，只能等倒计时或口令 |
-| `unlock` | 立刻解除锁定 | — | 默认档 | 解除遮罩 |
+| `unlock` | 立刻解除锁定 | — | 默认 | 解除遮罩 |
 | `freeze` | 直接冻结/解冻，24 点自动解除 | `pkg`、`on`（默认 true） | normal | 直接冻结或解冻，不受额度影响|
-| `update` | 检查 / 下载安装更新 | `action` check·install·result | 默认 | 下载更新 |
+| `update` | 检查 / 下载安装更新 | `action` check/install/result | 默认 | 下载更新 |
 
 </details>
 
+---
 ### 关于旧app
 - 2.7.0以前为旧版本（仅含全屏锁定）
 *原本只是一个机缘巧合下的产物*
 - 2.7.0+新版本（工具10+）
 *脑子一热直接重置*
+
+---
 ### 接口
 > 特别支持
 
@@ -124,7 +134,8 @@
 - Token 三档：免 Token（默认）/ 随机 32 位 / 自定义短口令（局域网下要求 ≥8 位）
 - Cookie 登录：`/api/login?token=xxx` 一次，之后同站请求自动带（30 天）
 - 安全闸：**Cookie 只认 `127.0.0.1 / localhost` 来源**；非本机来源不回
-  
+
+---
 ### 高风险行为清单
 
 1. **真冻结**使用 `pm suspend`：被冻结的应用会**直接无法打开**
@@ -137,12 +148,13 @@
  - Cookie 免填是有代价的：已登录的浏览器里，任何**同站**页面都能带上它（已用 Origin 白名单收窄）
 5. **一键清空**不可撤销（会清统计、冻结记录、"几点被冻结"时间戳、额度锁定标记）。
 
+---
 ### 其他
 > 关于app
 - 无数据上传，数据均留存本地，卸载即删除。
 - 本app不含任何广告/收费
 > 关于版权
-- 禁止抄袭/模仿/盗用图标ui素材
+- 禁止抄袭/模仿/盗用原创图标ui素材
 - 禁止在未经允许的情况下二传二改app
 - 禁止一切盈利行为
 - 借鉴学习标明出处即可
@@ -152,4 +164,4 @@
 ```
 ![Status](https://img.shields.io/badge/精神状态-极其稳定-red?style=for-the-badge)
 ![Bug](https://img.shields.io/badge/Bug-下次一定-ff69b4?style=for-the-badge)
-![Dev](https://img.shields.io/badge/开发者-是个画画的-blueviolet?style=for-the-badge)
+![Dev](https://img.shields.io/badge/开发者-大抵是疯了-blueviolet?style=for-the-badge)
